@@ -165,6 +165,56 @@
                 android:minHeight="45dp" />
 
             <TextView
+                android:id="@+id/proxy_username"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:enabled="false"
+                android:visibility="gone"
+                android:gravity="center_vertical"
+                android:minHeight="45dp"
+                android:text="@string/proxy_username"
+                android:textAppearance="@android:style/TextAppearance.Material.Body1" />
+
+            <EditText
+                android:id="@+id/username_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone"
+                android:autofillHints=""
+                android:hint="@string/username"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1"
+                android:minHeight="45dp" />
+
+            <TextView
+                android:id="@+id/proxy_password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:enabled="false"
+                android:visibility="gone"
+                android:gravity="center_vertical"
+                android:minHeight="45dp"
+                android:text="@string/proxy_password"
+                android:textAppearance="@android:style/TextAppearance.Material.Body1" />
+
+            <EditText
+                android:id="@+id/password_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone"
+                android:autofillHints=""
+                android:hint="@string/password"
+                android:imeOptions="actionSearch"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:minHeight="45dp" />
+
+            <TextView
                 android:id="@+id/donate"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

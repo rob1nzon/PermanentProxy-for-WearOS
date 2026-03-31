@@ -11,6 +11,7 @@ import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
 import androidx.core.content.edit
+import android.preference.PreferenceManager
 import androidx.wear.activity.ConfirmationActivity
 import androidx.wear.activity.ConfirmationActivity.EXTRA_ANIMATION_TYPE
 import androidx.wear.activity.ConfirmationActivity.OPEN_ON_PHONE_ANIMATION
@@ -26,6 +27,9 @@ import kotlin.concurrent.thread
 object Constants {
     const val LOGTAG = "PermanentProxy"
     const val PORT = 7272 // 5555
+
+    private const val PREF_PROXY_USERNAME = "proxy_username"
+    private const val PREF_PROXY_PASSWORD = "proxy_password"
 
     fun logD(message: String) = Log.d(LOGTAG, message)
     fun logI(message: String) = Log.i(LOGTAG, message)
@@ -45,9 +49,17 @@ object Constants {
     fun Activity.startProxy(
         address: String,
         port: Int,
+        username: String = "",
+        password: String = "",
         updateGooglePay: Boolean = true
     ) {
         Settings.Global.putString(contentResolver, Settings.Global.HTTP_PROXY, "$address:$port")
+        // Store credentials in SharedPreferences
+        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+        prefs.edit {
+            putString(PREF_PROXY_USERNAME, username)
+            putString(PREF_PROXY_PASSWORD, password)
+        }
         if (updateGooglePay) {
             GlobalScope.launch {
                 delay(1000)
@@ -59,6 +71,15 @@ object Constants {
 
         }
     }
+
+    val Context.currentProxyCredentials: Pair<String, String>
+        get() {
+            val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+            return Pair(
+                prefs.getString(PREF_PROXY_USERNAME, "") ?: "",
+                prefs.getString(PREF_PROXY_PASSWORD, "") ?: ""
+            )
+        }
 
     fun Context.stopProxy(
         onFailure: (() -> Unit)? = null

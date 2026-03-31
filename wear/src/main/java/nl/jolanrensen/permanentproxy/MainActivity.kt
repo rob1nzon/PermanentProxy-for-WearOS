@@ -12,6 +12,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import nl.jolanrensen.permanentproxy.Constants.currentProxy
+import nl.jolanrensen.permanentproxy.Constants.currentProxyCredentials
 import nl.jolanrensen.permanentproxy.Constants.getCurrentIP
 import nl.jolanrensen.permanentproxy.Constants.logE
 import nl.jolanrensen.permanentproxy.Constants.startProxy
@@ -135,11 +136,15 @@ class MainActivity : WearableActivity() {
             setOnClickListener {
                 val address = address_input.text.toString()
                 val port = port_input.text.toString().toInt()
+                val username = username_input.text.toString()
+                val password = password_input.text.toString()
 
                 logE("setting proxy")
                 startProxy(
                     address = address,
                     port = port,
+                    username = username,
+                    password = password,
                     updateGooglePay = true
                 )
                 toastLong(getString(R.string.other_apps))
@@ -165,8 +170,11 @@ class MainActivity : WearableActivity() {
 
         proxy_address.isVisible = true
         proxy_port.isVisible = true
+        proxy_username.isVisible = true
+        proxy_password.isVisible = true
 
         val (currentAddress, currentPort) = currentProxy?.split(":") ?: listOf(null, null)
+        val (savedUsername, savedPassword) = currentProxyCredentials
 
         address_input.apply {
             isVisible = true
@@ -178,6 +186,16 @@ class MainActivity : WearableActivity() {
             isVisible = true
             setText(currentPort ?: "")
             doOnTextChanged { _, _, _, _ -> updateSetProxyIsEnabled() }
+        }
+
+        username_input.apply {
+            isVisible = true
+            setText(savedUsername)
+        }
+
+        password_input.apply {
+            isVisible = true
+            setText(savedPassword)
         }
 
         updateSetProxyIsEnabled()
